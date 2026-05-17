@@ -1,12 +1,9 @@
 # AlertGo 
 
-İstediğin gibi, projeyi inceleyecek kişilerin (veya kod kopyalamaya niyetlenebilecek olanların) sayfaya girer girmez yasal uyarıyla karşılaşması için Telif Hakkı ve Koruma bölümünü en başa çektim.
+#  AlertGo — Merkezi Acil Çağrı ve Yönetim Sistemi
+# 📄 ÖNEMLİ: Telif Hakkı ve Yasal Uyarı (Lisans Politikası)
 
-GitHub deponuzun açıklama kısmına doğrudan yapıştırabileceğiniz yeni metin:
-🚨 AlertGo — Merkezi Acil Çağrı ve Yönetim Sistemi
-📄 ÖNEMLİ: Telif Hakkı ve Yasal Uyarı (Lisans Politikası)
-
-Telif Hakkı (C) 2026 sibernology. Tüm Hakları Saklıdır. (All Rights Reserved)
+# Telif Hakkı (C) 2026 sibernology. Tüm Hakları Saklıdır. (All Rights Reserved)
 
     Açık Kaynak Değildir: Bu yazılım "Açık Kaynak Kodlu" bir lisansa (MIT, Apache, GPL vb.) sahip değildir. Projenin tüm kaynak kodları, özgün mimari tasarımları, arayüz bileşenleri ve algoritmaları fikri mülkiyet hukuku kapsamında tamamen koruma altındadır.
 
