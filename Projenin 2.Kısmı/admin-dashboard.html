@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlertGo | Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="İcon.png" type="image/png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --info: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 30px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            color: var(--accent);
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: #666;
+            margin-top: -2px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-badge {
+            background: var(--accent);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            background: rgba(44, 62, 80, 0.95);
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #bdc3c7;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #ecf0f1;
+            text-decoration: none;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item.active {
+            background: var(--accent);
+            color: white;
+            font-weight: 600;
+        }
+
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .admin-stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-left: 4px solid var(--accent);
+        }
+
+        .admin-stat-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .admin-stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .admin-stat-label {
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .user-table th,
+        .user-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .user-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .user-role {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .role-admin {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .role-polis {
+            background: #3498db;
+            color: white;
+        }
+
+        .role-ambulans {
+            background: #27ae60;
+            color: white;
+        }
+
+        .role-itfaiye {
+            background: #f39c12;
+            color: white;
+        }
+
+        .role-vatandas {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .btn-edit {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .toggle-password {
+            background: none;
+            border: none;
+            color: #3498db;
+            cursor: pointer;
+            padding: 4px;
+            margin-left: 5px;
+        }
+
+        .password-cell {
+            display: flex;
+            align-items: center;
+        }
+
+        .call-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--info);
+        }
+
+        .call-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .call-status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .call-status.active {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .call-status.completed {
+            background: #27ae60;
+            color: white;
+        }
+
+        .call-details {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .info-value {
+            color: var(--primary);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            z-index: 10001;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .notification.error {
+            background: var(--accent);
+        }
+
+        .notification.warning {
+            background: var(--warning);
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .quick-action-btn {
+            background: var(--info);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .quick-action-btn.warning {
+            background: var(--warning);
+        }
+
+        .quick-action-btn.danger {
+            background: var(--accent);
+        }
+
+        .quick-action-btn.success {
+            background: var(--success);
+        }
+
+        /* MODAL STILLERİ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* FORM STILLERİ */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-input {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        /* STATUS SEÇENEKLERİ */
+        .status-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .status-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-badge.active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-badge.suspended {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* İZİN GRID */
+        .permissions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .permission-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .permission-item:hover {
+            background: #e9ecef;
+        }
+
+        /* BUTON STILLERİ */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--info);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* KULLANICI BİLGİSİ */
+        .user-info-compact {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-info-compact small {
+            color: #666;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        /* ACTION BUTONLARI */
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .action-btn {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-reset {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* ÇAĞRI DETAYLARI */
+        .call-reason {
+            margin-top: 8px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">👑</div>
+            <div class="logo-text">
+                <h1>AlertGo | Admin Panel</h1>
+                <p>Sistem Yöneticisi Dashboard</p>
+            </div>
+        </div>
+        <div class="user-info">
+            <div class="user-badge">
+                <i class="fas fa-user-shield"></i>
+                <span>Admin</span>
+            </div>
+            <button class="logout-btn" onclick="cikisYap()">
+                <i class="fas fa-sign-out-alt"></i> Çıkış
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">Admin Paneli</div>
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>Genel Bakış
+                </a>
+                <a href="#" class="nav-item" data-section="users">
+                    <i class="fas fa-users"></i>Kullanıcı Yönetimi
+                </a>
+                <a href="#" class="nav-item" data-section="calls">
+                    <i class="fas fa-phone-alt"></i>Tüm Çağrılar
+                </a>
+                <a href="#" class="nav-item" data-section="system">
+                    <i class="fas fa-server"></i>Sistem Bilgisi
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Hızlı İşlemler</div>
+                <a href="#" class="nav-item" onclick="exportData()">
+                    <i class="fas fa-download"></i>Veri İndir
+                </a>
+                <a href="#" class="nav-item" onclick="clearAllData()">
+                    <i class="fas fa-trash"></i>Verileri Temizle
+                </a>
+                <a href="#" class="nav-item" onclick="window.location.href='index.html'">
+                    <i class="fas fa-external-link-alt"></i>Operatör Paneli
+                </a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <!-- DASHBOARD -->
+            <div id="dashboardSection" class="content-section active">
+                <h2 class="section-title"><i class="fas fa-tachometer-alt"></i>Admin Dashboard</h2>
+                <div class="admin-stats">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">👥</div>
+                        <div class="admin-stat-number" id="totalUsers">0</div>
+                        <div class="admin-stat-label">Toplam Kullanıcı</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">📞</div>
+                        <div class="admin-stat-number" id="totalCalls">0</div>
+                        <div class="admin-stat-label">Toplam Çağrı</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">🚨</div>
+                        <div class="admin-stat-number" id="activeCalls">0</div>
+                        <div class="admin-stat-label">Aktif Çağrı</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">✅</div>
+                        <div class="admin-stat-number" id="completedCalls">0</div>
+                        <div class="admin-stat-label">Tamamlanan</div>
+                    </div>
+                </div>
+
+                <!-- SORUN BİLDİRİMLERİ VE ADRESLER -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+                    <div class="admin-card">
+                        <h3 style="margin-bottom: 15px; color: var(--primary);">
+                            <i class="fas fa-exclamation-triangle"></i> Son Sorun Bildirimleri
+                        </h3>
+                        <div id="sorunListesi">
+                            <p style="color: #666; text-align: center;">Yükleniyor...</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3 style="margin-bottom: 15px; color: var(--primary);">
+                            <i class="fas fa-map-marker-alt"></i> Kayıtlı Adresler
+                        </h3>
+                        <div id="kayitliAdresler">
+                            <p style="color: #666; text-align: center;">Yükleniyor...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERSONEL ONAYLARI -->
+                <div class="admin-card" style="margin-top: 20px;">
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">
+                        <i class="fas fa-user-check"></i> Personel Onayları
+                    </h3>
+                    <div id="personelOnayListesi">
+                        <p style="color: #666; text-align: center;">Onay bekleyen personel bulunmuyor</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KULLANICI YÖNETİMİ -->
+            <div id="usersSection" class="content-section">
+                <h2 class="section-title"><i class="fas fa-users"></i>Kullanıcı Yönetimi</h2>
+                <div class="admin-card">
+                    <table class="user-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Ad Soyad</th>
+                                <th>E-posta</th>
+                                <th>Şifre</th>
+                                <th>Rol</th>
+                                <th>Kayıt Tarihi</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TÜM ÇAĞRILAR -->
+            <div id="callsSection" class="content-section">
+                <h2 class="section-title"><i class="fas fa-phone-alt"></i>Tüm Çağrılar</h2>
+                <div id="allCallsContainer"></div>
+            </div>
+
+            <!-- SİSTEM BİLGİSİ -->
+            <div id="systemSection" class="content-section">
+                <h2 class="section-title"><i class="fas fa-server"></i>Sistem Bilgisi</h2>
+                <div class="admin-card">
+                    <div id="systemInfo"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- HEADER VE CSS AYNI KALACAK -->
+    <!-- ... -->
+
+    <script src="auth.js"></script>
+    <script src="admin-panel.js"></script>
+    <script src="ek-sistemler.js"></script>
+
+    <script>
+        // Çıkış Yap fonksiyonu
+        function cikisYap() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('userToken');
+            window.location.href = 'index.html';
+        }
+
+        // Navigation AYNI
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // Remove active class from all items
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+
+                // Add active class to clicked item
+                this.classList.add('active');
+
+                // Hide all sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+
+                // Show target section
+                const targetSection = this.getAttribute('data-section');
+                document.getElementById(targetSection + 'Section').classList.add('active');
+            });
+        });
+
+        // İstatistikleri güncelle - AYNI
+        function updateStats() {
+            const cagrilar = JSON.parse(localStorage.getItem('acilCagrilar') || '[]');
+            const sorunlar = JSON.parse(localStorage.getItem('bildirilenSorunlar') || '[]');
+            const adresler = JSON.parse(localStorage.getItem('adresler') || '[]');
+            const personeller = JSON.parse(localStorage.getItem('personelKayitlari') || '[]');
+
+
+            // Kullanıcı verilerini al - farklı kaynaklardan topla
+            const kullanicilar = JSON.parse(localStorage.getItem('kullanicilar') || '[]');
+            const vatandasKayitlari = JSON.parse(localStorage.getItem('vatandasKayitlari') || '[]');
+            const personelKayitlari = JSON.parse(localStorage.getItem('personelKayitlari') || '[]');
+
+            // Tüm kullanıcıları birleştir
+            const tumKullanicilar = [
+                ...kullanicilar,
+                ...vatandasKayitlari,
+                ...personelKayitlari.filter(p => p.onayDurumu === 'onaylandi')
+            ];
+
+            const aktifCagrilar = cagrilar.filter(c => c.status !== 'completed');
+            const tamamlananCagrilar = cagrilar.filter(c => c.status === 'completed');
+            const acilCagrilar = cagrilar.filter(c => c.durum && (c.durum.includes('Acil') || c.durum.includes('Kaçırıldım') || c.durum.includes('Takip')));
+
+            // İstatistikleri güncelle
+            document.getElementById('totalUsers').textContent = tumKullanicilar.length;
+            document.getElementById('totalCalls').textContent = cagrilar.length;
+            document.getElementById('activeCalls').textContent = aktifCagrilar.length;
+            document.getElementById('completedCalls').textContent = tamamlananCagrilar.length;
+
+            // Kullanıcı tablosunu güncelle
+            updateUsersTable(tumKullanicilar);
+
+            // Diğer verileri göster
+            showSorunlar(sorunlar);
+            showAdresler(adresler);
+            showPersonelOnaylari(personeller);
+        }
+
+        // Kullanıcı tablosunu güncelle - AYNI
+        function updateUsersTable(kullanicilar) {
+            const tbody = document.getElementById('usersTableBody');
+
+            if (kullanicilar.length === 0) {
+                tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" style="text-align: center; color: #666; padding: 20px;">
+                        Henüz kayıtlı kullanıcı bulunmuyor
+                    </td>
+                </tr>
+            `;
+                return;
+            }
+
+            tbody.innerHTML = kullanicilar.map((kullanici, index) => {
+                const rol = kullanici.rol || kullanici.userType ||
+                    (kullanici.birim ? 'personel' : 'vatandas');
+                const rolClass = `role-${rol}`;
+                const rolText = rol === 'personel' ? (kullanici.birim || 'personel') : rol;
+
+                return `
+                <tr>
+                    <td>${kullanici.id || index + 1}</td>
+                    <td>
+                        <div class="user-info-compact">
+                            <strong>${kullanici.isim || kullanici.name || kullanici.ad + ' ' + kullanici.soyad || 'İsimsiz Kullanıcı'}</strong>
+                            <small>${kullanici.email || 'E-posta yok'}</small>
+                        </div>
+                    </td>
+                    <td>${kullanici.email || 'N/A'}</td>
+                    <td class="password-cell">
+                        <span class="password-text">••••••••</span>
+                        <button class="toggle-password" onclick="togglePassword(this, '${kullanici.sifre || kullanici.password || ''}')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+                    <td>
+                        <span class="user-role ${rolClass}">${rolText}</span>
+                    </td>
+                    <td>${kullanici.kayitTarihi || kullanici.registrationDate || new Date().toLocaleDateString('tr-TR')}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn btn-edit" onclick="editUser(${index})" title="Düzenle">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn btn-reset" onclick="resetPasswordWithCustom(${index})" title="Şifre Sıfırla">
+                                <i class="fas fa-key"></i>
+                            </button>
+                            <button class="action-btn btn-delete" onclick="deleteUser(${index})" title="Sil">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+            }).join('');
+        }
+
+        // Şifre görünürlüğünü değiştir - AYNI
+        function togglePassword(button, password) {
+            const passwordSpan = button.previousElementSibling;
+
+            if (passwordSpan.textContent === '••••••••') {
+                passwordSpan.textContent = password || 'Şifre yok';
+                button.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+                passwordSpan.textContent = '••••••••';
+                button.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        }
+
+        // Kullanıcı düzenle - AYNI
+        function editUser(index) {
+            alert(`Kullanıcı ${index + 1} düzenleme özelliği aktif edilecek!`);
+        }
+
+        // Şifre sıfırla - AYNI
+        function resetPasswordWithCustom(index) {
+            const kullanicilar = JSON.parse(localStorage.getItem('kullanicilar') || '[]');
+            const vatandasKayitlari = JSON.parse(localStorage.getItem('vatandasKayitlari') || '[]');
+            const personelKayitlari = JSON.parse(localStorage.getItem('personelKayitlari') || '[]');
+
+            const tumKullanicilar = [
+                ...kullanicilar,
+                ...vatandasKayitlari,
+                ...personelKayitlari.filter(p => p.onayDurumu === 'onaylandi')
+            ];
+
+            if (index >= 0 && index < tumKullanicilar.length) {
+                const kullanici = tumKullanicilar[index];
+                const yeniSifre = prompt(
+                    `${kullanici.isim || kullanici.name} kullanıcısı için yeni şifreyi belirleyin:`,
+                    "123456"
+                );
+
+                if (yeniSifre && yeniSifre.length >= 4) {
+                    // Hangi listede olduğunu bul ve güncelle
+                    if (index < kullanicilar.length) {
+                        kullanicilar[index].sifre = yeniSifre;
+                        kullanicilar[index].password = yeniSifre;
+                        localStorage.setItem('kullanicilar', JSON.stringify(kullanicilar));
+                    }
+                    else if (index < kullanicilar.length + vatandasKayitlari.length) {
+                        const vatandasIndex = index - kullanicilar.length;
+                        vatandasKayitlari[vatandasIndex].sifre = yeniSifre;
+                        vatandasKayitlari[vatandasIndex].password = yeniSifre;
+                        localStorage.setItem('vatandasKayitlari', JSON.stringify(vatandasKayitlari));
+                    }
+                    else {
+                        const personelIndex = index - kullanicilar.length - vatandasKayitlari.length;
+                        personelKayitlari[personelIndex].sifre = yeniSifre;
+                        personelKayitlari[personelIndex].password = yeniSifre;
+                        localStorage.setItem('personelKayitlari', JSON.stringify(personelKayitlari));
+                    }
+
+                    showNotification(`Şifre "${yeniSifre}" olarak güncellendi!`, 'success');
+                    updateStats();
+                } else if (yeniSifre !== null) {
+                    showNotification('Şifre en az 4 karakter olmalıdır!', 'error');
+                }
+            } else {
+                showNotification('Kullanıcı bulunamadı!', 'error');
+            }
+        }
+
+        // KULLANICI SİL - DÜZELTİLDİ!
+        function deleteUser(index) {
+            const kullanicilar = JSON.parse(localStorage.getItem('kullanicilar') || '[]');
+            const vatandasKayitlari = JSON.parse(localStorage.getItem('vatandasKayitlari') || '[]');
+            const personelKayitlari = JSON.parse(localStorage.getItem('personelKayitlari') || '[]');
+
+            const tumKullanicilar = [
+                ...kullanicilar,
+                ...vatandasKayitlari,
+                ...personelKayitlari.filter(p => p.onayDurumu === 'onaylandi')
+            ];
+
+            if (index >= 0 && index < tumKullanicilar.length) {
+                const kullanici = tumKullanicilar[index];
+
+                if (confirm(`${kullanici.isim || kullanici.ad} ${kullanici.soyad} kullanıcısını silmek istediğinizden emin misiniz? Bu işlem geri alınamaz!`)) {
+
+                    try {
+                        // Hangi listede olduğunu bul ve sil
+                        if (index < kullanicilar.length) {
+                            kullanicilar.splice(index, 1);
+                            localStorage.setItem('kullanicilar', JSON.stringify(kullanicilar));
+                        }
+                        else if (index < kullanicilar.length + vatandasKayitlari.length) {
+                            const vatandasIndex = index - kullanicilar.length;
+                            vatandasKayitlari.splice(vatandasIndex, 1);
+                            localStorage.setItem('vatandasKayitlari', JSON.stringify(vatandasKayitlari));
+                        }
+                        else {
+                            const personelIndex = index - kullanicilar.length - vatandasKayitlari.length;
+                            personelKayitlari.splice(personelIndex, 1);
+                            localStorage.setItem('personelKayitlari', JSON.stringify(personelKayitlari));
+                        }
+
+                        showNotification('✅ Kullanıcı başarıyla silindi!', 'success');
+                        updateStats(); // Tabloyu güncelle
+
+                    } catch (error) {
+                        showNotification('❌ Kullanıcı silinirken hata: ' + error.message, 'error');
+                    }
+                }
+            } else {
+                showNotification('❌ Kullanıcı bulunamadı!', 'error');
+            }
+        }
+
+        // DİĞER FONKSİYONLAR AYNI KALACAK
+        // SORUNLARI GÖSTER - DÜZELTİLMİŞ
+        function showSorunlar(sorunlar) {
+            const container = document.getElementById('sorunListesi');
+
+            if (sorunlar.length === 0) {
+                container.innerHTML = '<p style="color: #666; text-align: center;">Henüz sorun bildirimi yok</p>';
+                return;
+            }
+
+            container.innerHTML = sorunlar.slice(-5).reverse().map(sorun => `
+        <div style="border: 1px solid #e0e0e0; padding: 12px; margin: 8px 0; border-radius: 8px; background: #f8f9fa;">
+            <div style="display: flex; justify-content: between; align-items: start; margin-bottom: 8px;">
+                <strong style="flex: 1;">${sorun.baslik}</strong>
+                <span style="padding: 4px 8px; border-radius: 12px; font-size: 11px; background: #ffeb3b; color: #000; margin-left: 8px;">${sorun.oncelik || 'Orta'}</span>
+            </div>
+            <p style="margin: 8px 0; font-size: 14px; color: #666; line-height: 1.4;">
+                ${sorun.aciklama ? sorun.aciklama.substring(0, 100) + (sorun.aciklama.length > 100 ? '...' : '') : 'Açıklama yok'}
+            </p>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                <small style="color: #999;">Kategori: ${sorun.kategori} | ${sorun.tarih}</small>
+                <button onclick="adminSorunDetay(${sorun.id})" style="background: #3498db; color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 11px; cursor: pointer;">
+                    Detaylar
+                </button>
+            </div>
+        </div>
+    `).join('');
+        }
+
+        // ADMIN SORUN DETAY - YENİ EKLENDİ
+        // ADMIN SORUN DETAY - DÜZELTİLMİŞ (DURUM GÜNCELLEME EKLENDİ)
+        function adminSorunDetay(sorunId) {
+            const sorunlar = JSON.parse(localStorage.getItem('bildirilenSorunlar') || '[]');
+            const sorun = sorunlar.find(s => s.id == sorunId);
+
+            if (sorun) {
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+                modal.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        `;
+
+                modal.innerHTML = `
+            <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto;">
+                <h2 style="color: #0D47A1; margin-bottom: 20px; text-align: center;">📋 Sorun Detayı</h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <div>
+                        <strong>Başlık:</strong><br>
+                        <span>${sorun.baslik}</span>
+                    </div>
+                    <div>
+                        <strong>Kategori:</strong><br>
+                        <span>${sorun.kategori}</span>
+                    </div>
+                    <div>
+                        <strong>Öncelik:</strong><br>
+                        <span style="padding: 4px 8px; border-radius: 12px; font-size: 11px; background: #ffeb3b; color: #000;">${sorun.oncelik || 'Orta'}</span>
+                    </div>
+                    <div>
+                        <strong>Durum:</strong><br>
+                        <span style="padding: 4px 8px; border-radius: 12px; font-size: 11px; background: ${sorun.durum === 'pending' ? '#f39c12' : sorun.durum === 'inprogress' ? '#3498db' : '#27ae60'}; color: white;">
+                            ${sorun.durum === 'pending' ? 'Bekliyor' : sorun.durum === 'inprogress' ? 'Düzeltiliyor' : 'Düzeltildi'}
+                        </span>
+                    </div>
+                    <div>
+                        <strong>Tarih:</strong><br>
+                        <span>${sorun.tarih}</span>
+                    </div>
+                    ${sorun.iletisim ? `
+                    <div>
+                        <strong>İletişim:</strong><br>
+                        <span>${sorun.iletisim}</span>
+                    </div>
+                    ` : ''}
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <strong>Açıklama:</strong><br>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 5px;">
+                        ${sorun.aciklama || 'Açıklama yok'}
+                    </div>
+                </div>
+                
+                ${sorun.adimlar ? `
+                <div style="margin-bottom: 15px;">
+                    <strong>Tekrar Adımları:</strong><br>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 5px;">
+                        ${sorun.adimlar}
+                    </div>
+                </div>
+                ` : ''}
+                
+                ${sorun.dosyalar && sorun.dosyalar.length > 0 ? `
+                <div style="margin-bottom: 15px;">
+                    <strong>Ekli Dosyalar:</strong><br>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 5px;">
+                        ${sorun.dosyalar.join(', ')}
+                    </div>
+                </div>
+                ` : ''}
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 20px;">
+                    <button onclick="sorunDurumGuncelle(${sorun.id}, 'inprogress')" style="padding: 10px; background: #3498db; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">
+                        <i class="fas fa-tools"></i> Düzeltiliyor
+                    </button>
+                    <button onclick="sorunDurumGuncelle(${sorun.id}, 'resolved')" style="padding: 10px; background: #27ae60; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">
+                        <i class="fas fa-check"></i> Düzeltildi
+                    </button>
+                    <button onclick="this.closest('.modal').remove()" style="padding: 10px; background: #95a5a6; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">
+                        <i class="fas fa-times"></i> Kapat
+                    </button>
+                </div>
+            </div>
+        `;
+
+                document.body.appendChild(modal);
+
+                // Modal dışına tıklayınca kapat
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        document.body.removeChild(modal);
+                    }
+                });
+            }
+        }
+
+        // SORUN DURUM GÜNCELLEME - YENİ EKLENDİ
+        function sorunDurumGuncelle(sorunId, yeniDurum) {
+            const sorunlar = JSON.parse(localStorage.getItem('bildirilenSorunlar') || '[]');
+            const sorunIndex = sorunlar.findIndex(s => s.id == sorunId);
+
+            if (sorunIndex !== -1) {
+                sorunlar[sorunIndex].durum = yeniDurum;
+                localStorage.setItem('bildirilenSorunlar', JSON.stringify(sorunlar));
+
+                // Modal'ı kapat
+                document.querySelector('.modal').remove();
+
+                // Bildirim göster
+                showNotification(`Sorun durumu "${yeniDurum === 'inprogress' ? 'Düzeltiliyor' : 'Düzeltildi'}" olarak güncellendi!`, 'success');
+
+                // Listeyi güncelle
+                updateStats();
+            }
+        }
+        // PERSONEL ONAYLARI GÖSTER - DÜZELTİLMİŞ
+        function showPersonelOnaylari(personeller) {
+            const container = document.getElementById('personelOnayListesi');
+            const bekleyenler = personeller.filter(p => p.onayDurumu === 'bekliyor');
+
+            if (bekleyenler.length === 0) {
+                container.innerHTML = '<p style="color: #666; text-align: center;">Onay bekleyen personel bulunmuyor</p>';
+                return;
+            }
+
+            container.innerHTML = bekleyenler.map(personel => `
+        <div style="border: 1px solid #e0e0e0; padding: 12px; margin: 8px 0; border-radius: 8px; background: #f8f9fa;">
+            <div style="display: flex; justify-content: between; align-items: start; margin-bottom: 8px;">
+                <strong>${personel.isim}</strong>
+                <span style="padding: 4px 8px; border-radius: 12px; font-size: 11px; background: #ffeb3b; color: #000; margin-left: 8px;">${personel.birim}</span>
+            </div>
+            <p style="margin: 8px 0; font-size: 14px; color: #666;">
+                <strong>Email:</strong> ${personel.email}<br>
+                <strong>Telefon:</strong> ${personel.telefon}<br>
+                <strong>Sicil No:</strong> ${personel.sicil || 'Belirtilmemiş'}
+            </p>
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button onclick="onaylaPersonel('${personel.id}')" style="background: #27ae60; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; flex: 1;">
+                    <i class="fas fa-check"></i> Onayla
+                </button>
+                <button onclick="reddetPersonel('${personel.id}')" style="background: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; flex: 1;">
+                    <i class="fas fa-times"></i> Reddet
+                </button>
+                <button onclick="personelDetayGoster('${personel.id}')" style="background: #3498db; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;">
+                    <i class="fas fa-eye"></i> Detay
+                </button>
+            </div>
+        </div>
+    `).join('');
+        }
+
+        // PERSONEL DETAY GÖSTER - YENİ EKLENDİ
+        function personelDetayGoster(personelId) {
+            const personeller = JSON.parse(localStorage.getItem('personelKayitlari') || '[]');
+            const personel = personeller.find(p => p.id === personelId);
+
+            if (personel) {
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+                modal.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        `;
+
+                modal.innerHTML = `
+            <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 500px; width: 90%;">
+                <h2 style="color: #0D47A1; margin-bottom: 20px; text-align: center;">👤 Personel Detayları</h2>
+                
+                <div style="display: grid; gap: 15px; margin-bottom: 20px;">
+                    <div>
+                        <strong>Ad Soyad:</strong><br>
+                        <span>${personel.isim}</span>
+                    </div>
+                    <div>
+                        <strong>E-posta:</strong><br>
+                        <span>${personel.email}</span>
+                    </div>
+                    <div>
+                        <strong>Telefon:</strong><br>
+                        <span>${personel.telefon}</span>
+                    </div>
+                    <div>
+                        <strong>Birim:</strong><br>
+                        <span>${personel.birim}</span>
+                    </div>
+                    <div>
+                        <strong>Sicil No:</strong><br>
+                        <span>${personel.sicil || 'Belirtilmemiş'}</span>
+                    </div>
+                    <div>
+                        <strong>Kayıt Tarihi:</strong><br>
+                        <span>${personel.kayitTarihi}</span>
+                    </div>
+                    <div>
+                        <strong>Durum:</strong><br>
+                        <span style="padding: 4px 8px; border-radius: 12px; font-size: 11px; background: ${personel.onayDurumu === 'bekliyor' ? '#f39c12' : personel.onayDurumu === 'onaylandi' ? '#27ae60' : '#e74c3c'}; color: white;">
+                            ${personel.onayDurumu === 'bekliyor' ? 'Onay Bekliyor' : personel.onayDurumu === 'onaylandi' ? 'Onaylandı' : 'Reddedildi'}
+                        </span>
+                    </div>
+                </div>
+                
+                <button onclick="this.closest('.modal').remove()" style="padding: 12px 30px; background: #3498db; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; width: 100%;">
+                    Kapat
+                </button>
+            </div>
+        `;
+
+                document.body.appendChild(modal);
+
+                // Modal dışına tıklayınca kapat
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        document.body.removeChild(modal);
+                    }
+                });
+            }
+        }
+
+        function showAdresler(adresler) {
+            const container = document.getElementById('kayitliAdresler');
+
+            if (adresler.length === 0) {
+                container.innerHTML = '<p style="color: #666; text-align: center;">Henüz kayıtlı adres yok</p>';
+                return;
+            }
+
+            container.innerHTML = adresler.slice(-5).reverse().map(adres => `
+            <div style="border: 1px solid #e0e0e0; padding: 12px; margin: 8px 0; border-radius: 8px; background: #f8f9fa;">
+                <strong>${adres.baslik} (${adres.tip})</strong>
+                <p style="margin: 8px 0; font-size: 14px; color: #666;">${adres.detay}</p>
+                <small style="color: #999;">SOS: ${adres.soslar ? adres.soslar.join(', ') : 'Yok'}</small>
+            </div>
+        `).join('');
+        }
+
+        function showPersonelOnaylari(personeller) {
+            const container = document.getElementById('personelOnayListesi');
+            const bekleyenler = personeller.filter(p => p.onayDurumu === 'bekliyor');
+
+            if (bekleyenler.length === 0) {
+                container.innerHTML = '<p style="color: #666; text-align: center;">Onay bekleyen personel bulunmuyor</p>';
+                return;
+            }
+
+            container.innerHTML = bekleyenler.map(personel => `
+            <div style="border: 1px solid #e0e0e0; padding: 12px; margin: 8px 0; border-radius: 8px; background: #f8f9fa;">
+                <strong>${personel.isim}</strong>
+                <span style="padding: 4px 8px; border-radius: 12px; font-size: 11px; background: #ffeb3b; color: #000; margin-left: 8px;">${personel.birim}</span>
+                <p style="margin: 8px 0; font-size: 14px; color: #666;">Email: ${personel.email} | Tel: ${personel.telefon}</p>
+                <div>
+                    <button onclick="onaylaPersonel('${personel.id}')" style="background: #27ae60; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; margin-right: 5px;">
+                        <i class="fas fa-check"></i> Onayla
+                    </button>
+                    <button onclick="reddetPersonel('${personel.id}')" style="background: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer;">
+                        <i class="fas fa-times"></i> Reddet
+                    </button>
+                </div>
+            </div>
+        `).join('');
+        }
+
+        function onaylaPersonel(personelId) {
+            const personeller = JSON.parse(localStorage.getItem('personelKayitlari') || '[]');
+            const personelIndex = personeller.findIndex(p => p.id === personelId);
+
+            if (personelIndex !== -1) {
+                personeller[personelIndex].onayDurumu = 'onaylandi';
+                localStorage.setItem('personelKayitlari', JSON.stringify(personeller));
+                updateStats();
+                showNotification('Personel başarıyla onaylandı!', 'success');
+            }
+        }
+
+        function reddetPersonel(personelId) {
+            const personeller = JSON.parse(localStorage.getItem('personelKayitlari') || '[]');
+            const personelIndex = personeller.findIndex(p => p.id === personelId);
+
+            if (personelIndex !== -1) {
+                personeller[personelIndex].onayDurumu = 'reddedildi';
+                localStorage.setItem('personelKayitlari', JSON.stringify(personeller));
+                updateStats();
+                showNotification('Personel reddedildi!', 'warning');
+            }
+        }
+
+        function exportData() {
+            try {
+                // Tüm verileri topla
+                const allData = {
+                    acilCagrilar: JSON.parse(localStorage.getItem('acilCagrilar') || '[]'),
+                    bildirilenSorunlar: JSON.parse(localStorage.getItem('bildirilenSorunlar') || '[]'),
+                    adresler: JSON.parse(localStorage.getItem('adresler') || '[]'),
+                    personelKayitlari: JSON.parse(localStorage.getItem('personelKayitlari') || '[]'),
+                    kullanicilar: JSON.parse(localStorage.getItem('kullanicilar') || '[]'),
+                    exportTarihi: new Date().toLocaleString('tr-TR')
+                };
+
+                // JSON dosyası oluştur
+                const dataStr = JSON.stringify(allData, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+
+                // İndirme linki oluştur
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `alertgo_backup_${new Date().toISOString().split('T')[0]}.json`;
+
+                // İndirmeyi başlat
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                // Bildirim göster
+                showNotification('Veriler başarıyla indirildi!', 'success');
+
+            } catch (error) {
+                console.error('İndirme hatası:', error);
+                showNotification('İndirme sırasında hata oluştu!', 'error');
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+            <div class="notification-content">
+                <i class="fas fa-${type === 'success' ? 'check' : 'exclamation'}-circle"></i>
+                <span>${message}</span>
+            </div>
+        `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function clearAllData() {
+            if (confirm('TÜM verileri silmek istediğinizden emin misiniz? Bu işlem geri alınamaz!')) {
+                localStorage.clear();
+                showNotification('Tüm veriler temizlendi!', 'success');
+                setTimeout(() => {
+                    location.reload();
+                }, 1000);
+            }
+        }
+
+        // Sayfa yüklendiğinde
+        document.addEventListener('DOMContentLoaded', function () {
+            updateStats();
+            setInterval(updateStats, 5000);
+        });
+    </script>
+
+</body>
+
+</html>

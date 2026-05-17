@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlertGo | Hesap Ayarları</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="Foto/İcon.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hesap-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .hesap-kart {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .hesap-kart h2 {
+            font-size: 18px;
+            color: #1e293b;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-input:disabled {
+            background: #f8fafc;
+            color: #94a3b8;
+        }
+
+        .btn-kaydet {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 6px;
+        }
+
+        .btn-kaydet:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-tehlike {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            color: #e74c3c;
+            border: 2px solid #e74c3c;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 6px;
+        }
+
+        .btn-tehlike:hover {
+            background: #fff5f5;
+        }
+
+        .profil-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .profil-bilgi {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .profil-bilgi h3 {
+            font-size: 20px;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .profil-bilgi p {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .rol-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #dbeafe;
+            color: #1d4ed8;
+            margin-top: 6px;
+        }
+
+        .bildirim {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .bildirim.basari {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+            display: block;
+        }
+
+        .bildirim.hata {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+            display: block;
+        }
+
+        .sifre-goster-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .tfa-kod-alani {
+            display: none;
+        }
+
+        .tfa-kod-alani.aktif {
+            display: block;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #3b82f6;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body class="site-body">
+    <header class="site-header">
+        <h2 class="site-title">AlertGo</h2>
+        <nav>
+            <a href="main.html" class="nav-link"><button class="nav-button">Ana Sayfa</button></a>
+            <a href="adreskayit.html" class="nav-link"><button class="nav-button">Adres Kayıt</button></a>
+            <a href="sorunbildir.html" class="nav-link"><button class="nav-button">Sorun Bildir</button></a>
+            <div class="profil-menu">
+                <button class="profil-btn" onclick="profilMenuAc()" id="profilBtn">👤 Hesabım ▾</button>
+                <div class="profil-dropdown" id="profilDropdown">
+                    <div class="profil-dropdown-baslik" id="profilAd">Yükleniyor...</div>
+                    <hr style="margin:8px 0;border-color:#eee;">
+                    <a href="hesap.html" class="dropdown-item">⚙️ Hesap Ayarları</a>
+                    <a href="Projenin 2.Kısmı/login.html" class="dropdown-item cikis-item" onclick="cikisYap()">🔓 Çıkış
+                        Yap</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <br>
+    <hr class="divider">
+
+    <div class="hesap-container">
+
+        <a href="main.html" class="back-btn">← Ana Sayfaya Dön</a>
+
+        <!-- Profil Kartı -->
+        <div class="hesap-kart">
+            <div class="profil-bilgi">
+                <div class="profil-avatar" id="avatarHarfler">?</div>
+                <h3 id="profilAdSoyad">Yükleniyor...</h3>
+                <p id="profilEmail">-</p>
+                <span class="rol-badge" id="profilRol">-</span>
+            </div>
+        </div>
+
+        <!-- Profil Bilgileri -->
+        <div class="hesap-kart">
+            <h2>✏️ Profil Bilgileri</h2>
+            <div id="profilBildirim" class="bildirim"></div>
+            <div class="form-group">
+                <label>Ad</label>
+                <input type="text" id="profilAdinput" class="form-input" placeholder="Adınız">
+            </div>
+            <div class="form-group">
+                <label>Soyad</label>
+                <input type="text" id="profilSoyadInput" class="form-input" placeholder="Soyadınız">
+            </div>
+            <div class="form-group">
+                <label>E-posta</label>
+                <input type="email" id="profilEmailInput" class="form-input" placeholder="E-posta">
+            </div>
+            <button class="btn-kaydet" onclick="profilGuncelle()">💾 Bilgileri Güncelle</button>
+        </div>
+
+        <!-- Şifre Değiştir -->
+        <div class="hesap-kart">
+            <h2>🔒 Şifre Değiştir</h2>
+            <div id="sifreBildirim" class="bildirim"></div>
+            <div class="form-group">
+                <label>Mevcut Şifre</label>
+                <div class="input-wrapper">
+                    <input type="password" id="mevcutSifre" class="form-input" placeholder="Mevcut şifreniz">
+                    <button class="sifre-goster-btn" onclick="sifreGoster('mevcutSifre', this)">👁</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Yeni Şifre</label>
+                <div class="input-wrapper">
+                    <input type="password" id="yeniSifre" class="form-input" placeholder="En az 6 karakter">
+                    <button class="sifre-goster-btn" onclick="sifreGoster('yeniSifre', this)">👁</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Yeni Şifre (Tekrar)</label>
+                <div class="input-wrapper">
+                    <input type="password" id="yeniSifreTekrar" class="form-input" placeholder="Şifreyi tekrar girin">
+                    <button class="sifre-goster-btn" onclick="sifreGoster('yeniSifreTekrar', this)">👁</button>
+                </div>
+            </div>
+            <button class="btn-kaydet" onclick="sifreDegistir()">🔐 Şifreyi Güncelle</button>
+        </div>
+
+        <!-- 2FA -->
+        <div class="hesap-kart">
+            <h2>🛡️ İki Faktörlü Doğrulama (2FA)</h2>
+            <div id="tfaBildirim" class="bildirim"></div>
+            <p style="font-size:14px;color:#64748b;margin-bottom:16px;">
+                Hesabınıza giriş yaparken e-posta adresinize doğrulama kodu gönderilir. Bu özellik hesabınızı daha
+                güvenli hale getirir.
+            </p>
+            <div class="form-group">
+                <label>E-posta Adresi</label>
+                <input type="email" id="tfaEmail" class="form-input" placeholder="Doğrulama kodu gönderilecek e-posta">
+            </div>
+            <button class="btn-kaydet" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);"
+                onclick="tfaKodGonder()">
+                📧 Doğrulama Kodu Gönder
+            </button>
+            <div class="tfa-kod-alani" id="tfaKodAlani">
+                <br>
+                <div class="form-group">
+                    <label>Doğrulama Kodu</label>
+                    <input type="text" id="tfaKod" class="form-input" placeholder="6 haneli kod" maxlength="6">
+                </div>
+                <button class="btn-kaydet" style="background:linear-gradient(135deg,#10b981,#059669);"
+                    onclick="tfaDogrula()">
+                    ✅ Kodu Doğrula ve 2FA Aktifleştir
+                </button>
+            </div>
+        </div>
+
+        <!-- Tehlike Bölgesi -->
+        <div class="hesap-kart" style="border: 2px solid #fee2e2;">
+            <h2 style="color:#e74c3c;">⚠️ Tehlike Bölgesi</h2>
+            <p style="font-size:14px;color:#64748b;margin-bottom:16px;">Bu işlem geri alınamaz.</p>
+            <button class="btn-tehlike" onclick="hesapSil()">🗑️ Hesabımı Sil</button>
+        </div>
+
+    </div>
+
+    <hr class="divider">
+    <footer>
+        <p class="footer-text">© 2025 - Telif Hakları
+            <a class="footer-link" href="https://instagram.com/codelomi.xyz" target="_blank">CodeLomi'e Aittir</a>.
+        </p>
+    </footer>
+
+    <script src="Projenin 2.Kısmı/auth.js"></script>
+    <style>
+        .profil-menu {
+            position: relative;
+            margin-right: 12px;
+        }
+
+        .profil-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
+            border-radius: 12px;
+            padding: 10px 16px;
+            color: white;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+            font-size: 14px;
+            box-shadow: 0 4px 16px rgba(39, 174, 96, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .profil-btn:hover {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            transform: translateY(-2px);
+        }
+
+        .profil-dropdown {
+            display: none;
+            position: absolute;
+            top: 110%;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            min-width: 190px;
+            z-index: 1000;
+            padding: 8px 0;
+        }
+
+        .profil-dropdown.aktif {
+            display: block;
+        }
+
+        .profil-dropdown-baslik {
+            padding: 10px 16px;
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 14px;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 10px 16px;
+            color: #374151;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #f1f5f9;
+        }
+
+        .cikis-item {
+            color: #e74c3c !important;
+        }
+
+        .cikis-item:hover {
+            background: #fff5f5 !important;
+        }
+    </style>
+    <script>
+        let tfaGeciciKod = null;
+
+        // Profil menüsü
+        function profilMenuAc() {
+            document.getElementById('profilDropdown').classList.toggle('aktif');
+        }
+        document.addEventListener('click', function (e) {
+            const menu = document.querySelector('.profil-menu');
+            if (menu && !menu.contains(e.target)) {
+                document.getElementById('profilDropdown').classList.remove('aktif');
+            }
+        });
+        function cikisYap() {
+            localStorage.removeItem('oturum');
+            localStorage.removeItem('currentUser');
+            window.location.href = 'Projenin 2.Kısmı/login.html';
+        }
+
+        // Sayfa yüklenince bilgileri doldur
+        document.addEventListener('DOMContentLoaded', function () {
+            const oturum = JSON.parse(localStorage.getItem('oturum') || 'null');
+
+            if (!oturum) {
+                window.location.href = 'Projenin 2.Kısmı/login.html';
+                return;
+            }
+
+            // Header profil adı
+            document.getElementById('profilAd').textContent = '👤 ' + oturum.ad + ' ' + (oturum.soyad || '');
+
+            // Avatar
+            const avatar = document.getElementById('avatarHarfler');
+            avatar.textContent = (oturum.ad?.[0] || '') + (oturum.soyad?.[0] || '');
+
+            // Profil bilgileri
+            document.getElementById('profilAdSoyad').textContent = oturum.ad + ' ' + (oturum.soyad || '');
+            document.getElementById('profilEmail').textContent = oturum.email || '-';
+            document.getElementById('profilRol').textContent = rolAdi(oturum.rol);
+
+            // Form inputları
+            document.getElementById('profilAdinput').value = oturum.ad || '';
+            document.getElementById('profilSoyadInput').value = oturum.soyad || '';
+            document.getElementById('profilEmailInput').value = oturum.email || '';
+            document.getElementById('tfaEmail').value = oturum.email || '';
+        });
+
+        function rolAdi(rol) {
+            const roller = { vatandas: '👤 Vatandaş', polis: '🚓 Polis', ambulans: '🚑 Ambulans', itfaiye: '🚒 İtfaiye', admin: '👑 Admin' };
+            return roller[rol] || rol;
+        }
+
+        function bildirimGoster(id, mesaj, tip) {
+            const el = document.getElementById(id);
+            el.textContent = mesaj;
+            el.className = 'bildirim ' + tip;
+            setTimeout(() => { el.className = 'bildirim'; }, 4000);
+        }
+
+        function sifreGoster(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                btn.textContent = '👁';
+            }
+        }
+
+        // Profil güncelle
+        function profilGuncelle() {
+            const yeniAd = document.getElementById('profilAdinput').value.trim();
+            const yeniSoyad = document.getElementById('profilSoyadInput').value.trim();
+            const yeniEmail = document.getElementById('profilEmailInput').value.trim();
+
+            if (!yeniAd || !yeniEmail) {
+                bildirimGoster('profilBildirim', '❌ Ad ve e-posta boş olamaz!', 'hata');
+                return;
+            }
+
+            const oturum = JSON.parse(localStorage.getItem('oturum'));
+            const kullanicilar = JSON.parse(localStorage.getItem('kullanicilar') || '[]');
+            const kullanici = kullanicilar.find(u => u.id === oturum.kullaniciId);
+
+            if (kullanici) {
+                kullanici.ad = yeniAd;
+                kullanici.soyad = yeniSoyad;
+                kullanici.email = yeniEmail;
+                localStorage.setItem('kullanicilar', JSON.stringify(kullanicilar));
+
+                // Oturumu da güncelle
+                oturum.ad = yeniAd;
+                oturum.soyad = yeniSoyad;
+                oturum.email = yeniEmail;
+                localStorage.setItem('oturum', JSON.stringify(oturum));
+
+                document.getElementById('profilAdSoyad').textContent = yeniAd + ' ' + yeniSoyad;
+                document.getElementById('profilEmail').textContent = yeniEmail;
+                document.getElementById('profilAd').textContent = '👤 ' + yeniAd + ' ' + yeniSoyad;
+                document.getElementById('avatarHarfler').textContent = (yeniAd[0] || '') + (yeniSoyad[0] || '');
+
+                bildirimGoster('profilBildirim', '✅ Bilgiler başarıyla güncellendi!', 'basari');
+            } else {
+                bildirimGoster('profilBildirim', '❌ Kullanıcı bulunamadı!', 'hata');
+            }
+        }
+
+        // Şifre değiştir
+        async function sifreDegistir() {
+            const mevcut = document.getElementById('mevcutSifre').value;
+            const yeni = document.getElementById('yeniSifre').value;
+            const yeniTekrar = document.getElementById('yeniSifreTekrar').value;
+
+            if (!mevcut || !yeni || !yeniTekrar) {
+                bildirimGoster('sifreBildirim', '❌ Tüm alanları doldurun!', 'hata');
+                return;
+            }
+
+            if (yeni.length < 6) {
+                bildirimGoster('sifreBildirim', '❌ Yeni şifre en az 6 karakter olmalı!', 'hata');
+                return;
+            }
+
+            if (yeni !== yeniTekrar) {
+                bildirimGoster('sifreBildirim', '❌ Yeni şifreler eşleşmiyor!', 'hata');
+                return;
+            }
+
+            // Mevcut şifreyi doğrula
+            const oturum = JSON.parse(localStorage.getItem('oturum'));
+            const kullanicilar = JSON.parse(localStorage.getItem('kullanicilar') || '[]');
+            const kullanici = kullanicilar.find(u => u.id === oturum.kullaniciId);
+
+            if (!kullanici) {
+                bildirimGoster('sifreBildirim', '❌ Kullanıcı bulunamadı!', 'hata');
+                return;
+            }
+
+            // SHA-256 ile doğrula
+            const mevcutHash = await hashSifre(mevcut);
+            if (mevcutHash !== kullanici.sifre) {
+                bildirimGoster('sifreBildirim', '❌ Mevcut şifre yanlış!', 'hata');
+                return;
+            }
+
+            // Yeni şifreyi hashle ve kaydet
+            kullanici.sifre = await hashSifre(yeni);
+            localStorage.setItem('kullanicilar', JSON.stringify(kullanicilar));
+
+            document.getElementById('mevcutSifre').value = '';
+            document.getElementById('yeniSifre').value = '';
+            document.getElementById('yeniSifreTekrar').value = '';
+
+            bildirimGoster('sifreBildirim', '✅ Şifre başarıyla güncellendi!', 'basari');
+        }
+
+        // SHA-256
+        async function hashSifre(sifre) {
+            const data = new TextEncoder().encode(sifre);
+            const hash = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        // 2FA kod gönder (simülasyon)
+        function tfaKodGonder() {
+            const email = document.getElementById('tfaEmail').value.trim();
+            if (!email) {
+                bildirimGoster('tfaBildirim', '❌ E-posta adresi girin!', 'hata');
+                return;
+            }
+
+            // 6 haneli rastgele kod üret
+            tfaGeciciKod = Math.floor(100000 + Math.random() * 900000).toString();
+
+            // Gerçek projede buraya email API entegrasyonu gelir
+            // Şimdilik konsola yazıyoruz (simülasyon)
+            console.log('2FA Kodu:', tfaGeciciKod);
+            alert(`Simülasyon: Doğrulama kodunuz: ${tfaGeciciKod}\n\n(Gerçek sistemde bu kod ${email} adresine gönderilir)`);
+
+            document.getElementById('tfaKodAlani').classList.add('aktif');
+            bildirimGoster('tfaBildirim', '📧 Kod gönderildi! (Konsolu kontrol edin)', 'basari');
+        }
+
+        // 2FA doğrula
+        function tfaDogrula() {
+            const girilen = document.getElementById('tfaKod').value.trim();
+
+            if (!tfaGeciciKod) {
+                bildirimGoster('tfaBildirim', '❌ Önce kod gönderin!', 'hata');
+                return;
+            }
+
+            if (girilen === tfaGeciciKod) {
+                const oturum = JSON.parse(localStorage.getItem('oturum'));
+                const kullanicilar = JSON.parse(localStorage.getItem('kullanicilar') || '[]');
+                const kullanici = kullanicilar.find(u => u.id === oturum.kullaniciId);
+
+                if (kullanici) {
+                    kullanici.tfaAktif = true;
+                    kullanici.tfaEmail = document.getElementById('tfaEmail').value.trim();
+                    localStorage.setItem('kullanicilar', JSON.stringify(kullanicilar));
+                }
+
+                tfaGeciciKod = null;
+                document.getElementById('tfaKodAlani').classList.remove('aktif');
+                document.getElementById('tfaKod').value = '';
+                bildirimGoster('tfaBildirim', '✅ 2FA başarıyla aktifleştirildi!', 'basari');
+            } else {
+                bildirimGoster('tfaBildirim', '❌ Kod yanlış! Tekrar deneyin.', 'hata');
+            }
+        }
+
+        // Hesap sil
+        function hesapSil() {
+            if (!confirm('Hesabınızı silmek istediğinizden emin misiniz?\n\nBu işlem geri alınamaz!')) return;
+            if (!confirm('Son kez onaylıyor musunuz? Tüm verileriniz silinecek!')) return;
+
+            const oturum = JSON.parse(localStorage.getItem('oturum'));
+            const kullanicilar = JSON.parse(localStorage.getItem('kullanicilar') || '[]');
+            const index = kullanicilar.findIndex(u => u.id === oturum.kullaniciId);
+
+            if (index !== -1) {
+                kullanicilar.splice(index, 1);
+                localStorage.setItem('kullanicilar', JSON.stringify(kullanicilar));
+            }
+
+            localStorage.removeItem('oturum');
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('adresler');
+            window.location.href = 'Projenin 2.Kısmı/login.html';
+        }
+    </script>
+</body>
+
+</html>

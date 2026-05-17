@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlertGo | Giriş Yap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 450px;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .login-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .login-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .user-type-selection {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .user-type-option {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .user-type-option:hover {
+            border-color: #3498db;
+            transform: translateY(-2px);
+        }
+
+        .user-type-option.selected {
+            border-color: #2ecc71;
+            background: #f0fff4;
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        .user-type-option i {
+            font-size: 24px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .personel-fields {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            border: 1px solid #e9ecef;
+            display: none;
+        }
+
+        .personel-fields.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #666;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .form-switch {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .form-switch a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-switch a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: #ffeaa7;
+            color: #e74c3c;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+            border-left: 4px solid #27ae60;
+        }
+
+        .info-message {
+            background: #d6eaf8;
+            color: #2c3e50;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 13px;
+            border-left: 4px solid #3498db;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <!-- GİRİŞ YAP FORMU -->
+        <div id="loginForm">
+            <div class="login-header">
+                <h1>🚨 AlertGo</h1>
+                <p>Acil Çağrı Sistemine Hoş Geldiniz</p>
+            </div>
+
+            <div class="login-body">
+                <div id="errorMessage" class="error-message"></div>
+                <div id="successMessage" class="success-message"></div>
+
+                <div class="form-group">
+                    <label for="loginEmail">📧 E-posta Adresiniz</label>
+                    <input type="email" id="loginEmail" class="form-input" placeholder="ornek@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">🔒 Şifreniz</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="Şifrenizi girin" required>
+                </div>
+
+                <button class="btn btn-primary" onclick="girisYap()">
+                    🔐 Giriş Yap
+                </button>
+
+                <div class="form-switch">
+                    Hesabınız yok mu? <a href="#" onclick="showRegisterForm()">Yeni Hesap Oluştur</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- KAYIT OL FORMU -->
+        <div id="registerForm" style="display: none;">
+            <div class="login-header">
+                <h1>👤 Yeni Hesap</h1>
+                <p>AlertGo Sistemine Kayıt Olun</p>
+            </div>
+
+            <div class="login-body">
+                <div id="regErrorMessage" class="error-message"></div>
+                <div id="regInfoMessage" class="info-message">
+                    📝 Lütfen kullanıcı tipinizi seçin ve bilgilerinizi girin
+                </div>
+
+                <div class="form-group">
+                    <label>👤 Kullanıcı Tipi</label>
+                    <div class="user-type-selection">
+                        <div class="user-type-option" onclick="selectUserType(this, 'vatandas')">
+                            <div>👨‍💼</div>
+                            Vatandaş
+                        </div>
+                        <div class="user-type-option" onclick="selectUserType(this, 'personel')">
+                            <div>👮</div>
+                            Personel
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regName">👤 Adınız</label>
+                    <input type="text" id="regName" class="form-input" placeholder="Adınız" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regSurname">👤 Soyadınız</label>
+                    <input type="text" id="regSurname" class="form-input" placeholder="Soyadınız" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">📧 E-posta</label>
+                    <input type="email" id="regEmail" class="form-input" placeholder="ornek@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">🔒 Şifre</label>
+                    <input type="password" id="regPassword" class="form-input" placeholder="En az 6 karakter" required>
+                </div>
+
+                <!-- Personel Alanları -->
+                <div id="personelFields" class="personel-fields">
+                    <div class="form-group">
+                        <label for="personelBirim">🏢 Görev Birimi</label>
+                        <select id="personelBirim" class="form-input" required>
+                            <option value="">Birim seçin</option>
+                            <option value="polis">Polis</option>
+                            <option value="itfaiye">İtfaiye</option>
+                            <option value="saglik">Sağlık / Ambulans</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="personelSicil">🆔 Sicil No</label>
+                        <input type="text" id="personelSicil" class="form-input" placeholder="Sicil numaranız" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="personelTelefon">📞 Telefon</label>
+                        <input type="tel" id="personelTelefon" class="form-input" placeholder="5XX XXX XX XX" required>
+                    </div>
+
+                    <div class="info-message">
+                        ⏳ Personel hesapları admin onayından sonra aktif olacaktır.
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="kayitOl()">
+                    ✅ Hesap Oluştur
+                </button>
+
+                <div class="form-switch">
+                    Zaten hesabınız var mı? <a href="#" onclick="showLoginForm()">Giriş Yapın</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="auth.js"></script>
+    <script>
+        let selectedUserType = '';
+
+        function showRegisterForm() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+            resetRegisterForm();
+        }
+
+        function showLoginForm() {
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+            resetErrorMessages();
+        }
+
+        function resetRegisterForm() {
+            selectedUserType = '';
+            document.querySelectorAll('.user-type-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.getElementById('personelFields').classList.remove('active');
+            document.getElementById('regErrorMessage').style.display = 'none';
+        }
+
+        function resetErrorMessages() {
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        function selectUserType(element, userType) {
+            // Tüm seçimleri temizle
+            document.querySelectorAll('.user-type-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // Seçili olanı işaretle
+            element.classList.add('selected');
+            selectedUserType = userType;
+
+            // Personel alanlarını göster/gizle
+            const personelFields = document.getElementById('personelFields');
+            if (userType === 'personel') {
+                personelFields.classList.add('active');
+            } else {
+                personelFields.classList.remove('active');
+            }
+        }
+
+        function showError(message, isRegister = false) {
+            const errorDiv = isRegister ? document.getElementById('regErrorMessage') : document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        function kayitOl() {
+            const name = document.getElementById('regName').value.trim();
+            const surname = document.getElementById('regSurname').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+
+            if (!name || !surname || !email || !password) {
+                showError('Lütfen tüm alanları doldurun!', true);
+                return;
+            }
+
+            if (!selectedUserType) {
+                showError('Lütfen kullanıcı tipinizi seçin!', true);
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('Şifre en az 6 karakter olmalıdır!', true);
+                return;
+            }
+
+            if (selectedUserType === 'personel') {
+                const birim = document.getElementById('personelBirim').value;
+                const sicil = document.getElementById('personelSicil').value.trim();
+                const telefon = document.getElementById('personelTelefon').value.trim();
+
+                if (!birim || !sicil || !telefon) {
+                    showError('Lütfen personel bilgilerini eksiksiz doldurun!', true);
+                    return;
+                }
+
+                // Personel kaydı oluştur
+                const personelData = {
+                    id: Date.now().toString(),
+                    isim: name + ' ' + surname,
+                    email: email,
+                    sifre: password,
+                    birim: birim,
+                    sicil: sicil,
+                    telefon: telefon,
+                    rol: 'personel',
+                    onayDurumu: 'bekliyor',
+                    kayitTarihi: new Date().toLocaleString('tr-TR')
+                };
+
+                // Personel kayıtlarını localStorage'a kaydet
+                const mevcutKayitlar = JSON.parse(localStorage.getItem('personelKayitlari') || '[]');
+                mevcutKayitlar.push(personelData);
+                localStorage.setItem('personelKayitlari', JSON.stringify(mevcutKayitlar));
+
+                showSuccess('✅ Personel kaydınız alındı! Admin onayı bekleniyor...');
+
+                setTimeout(() => {
+                    showLoginForm();
+                }, 2000);
+
+            } else {
+                // Vatandaş kaydı
+                try {
+                    authSistemi.kayitOl(name, surname, email, password, 'vatandas');
+                    showSuccess('✅ Hesabınız oluşturuldu! Giriş yapılıyor...');
+
+                    setTimeout(() => {
+                        window.location.href = 'main.html';
+                    }, 1500);
+
+                } catch (error) {
+                    showError(error.message, true);
+                }
+            }
+        }
+
+        async function girisYap() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            if (!email || !password) {
+                showError('Lütfen email ve şifre girin!');
+                return;
+            }
+
+            try {
+                const oturum = await authSistemi.girisYap(email, password);
+                showSuccess(`✅ Hoş geldiniz ${oturum.ad}!`);
+
+                setTimeout(() => {
+                    if (oturum.rol === 'admin') {
+                        window.location.href = 'admin-dashboard.html';
+                    } else {
+                        window.location.href = 'main.html';
+                    }
+                }, 1000);
+
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+
+        // Sayfa yüklendiğinde oturum kontrolü
+        document.addEventListener('DOMContentLoaded', function () {
+            const oturum = authSistemi.oturumKontrol();
+            if (oturum) {
+                if (oturum.rol === 'admin') {
+                    window.location.href = 'admin-dashboard.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

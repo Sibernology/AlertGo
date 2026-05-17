@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlertGo | Ana Sayfa</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="Foto/İcon.png" type="image/png">
+    <meta name="description" content="Acil Çağrı 112">
+    <style>
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 350px;
+            text-align: center;
+        }
+
+        .modal button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal button:disabled {
+            background: gray;
+            cursor: not-allowed;
+        }
+
+
+        .call-card {
+            border: 2px solid #2563eb;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f9fafb;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .call-card h3 {
+            margin-top: 0;
+            color: #1e3a8a;
+        }
+
+        .call-card img {
+            max-width: 100%;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        .cancel-btn {
+            margin-top: 10px;
+            padding: 5px 10px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+
+    <style>
+        .profil-menu {
+            position: relative;
+            margin-right: 12px;
+        }
+
+        .profil-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
+            border-radius: 12px;
+            padding: 10px 16px;
+            color: white;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+            font-size: 14px;
+            box-shadow: 0 4px 16px rgba(39, 174, 96, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .profil-btn:hover {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            transform: translateY(-2px);
+        }
+
+        .profil-dropdown {
+            display: none;
+            position: absolute;
+            top: 110%;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            min-width: 190px;
+            z-index: 1000;
+            padding: 8px 0;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .profil-dropdown.aktif {
+            display: block;
+        }
+
+        .profil-dropdown-baslik {
+            padding: 10px 16px;
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 14px;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 10px 16px;
+            color: #374151;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #f1f5f9;
+        }
+
+        .cikis-item {
+            color: #e74c3c !important;
+        }
+
+        .cikis-item:hover {
+            background: #fff5f5 !important;
+        }
+    </style>
+</head>
+
+<body class="site-body">
+    <header class="site-header">
+        <h2 class="site-title">AlertGo</h2>
+        <nav>
+            <a href="main.html" class="nav-link"><button class="nav-button">Ana Sayfa</button></a>
+            <a href="adreskayit.html" class="nav-link"><button class="nav-button">Adres Kayıt</button></a>
+            <a href="sorunbildir.html" class="nav-link"><button class="nav-button">Sorun Bildir</button></a>
+            <div class="profil-menu">
+                <button class="profil-btn" onclick="profilMenuAc()" id="profilBtn">👤 Hesabım ▾</button>
+                <div class="profil-dropdown" id="profilDropdown">
+                    <div class="profil-dropdown-baslik" id="profilAd">Yükleniyor...</div>
+                    <hr style="margin:8px 0;border-color:#eee;">
+                    <a href="hesap.html" class="dropdown-item">⚙️ Hesap Ayarları</a>
+                    <a href="Projenin 2.Kısmı/login.html" class="dropdown-item cikis-item" onclick="cikisYap()">🔓 Çıkış
+                        Yap</a>
+                </div>
+            </div>
+        </nav>
+    </header><br>
+    <hr class="divider">
+
+    <main class="main-content">
+        <div class="div-giris">
+            <h1 class="giris">AlertGo</h1>
+            <p>Geçmiş Olsun</p>
+            <p style="color: red;margin-bottom: 50px;">Gerekli Acil Çağrı İçin Belirlenen Butonlara Basınız</p>
+        </div>
+        <div class="acildurum-container">
+            <button id="yanginBtn" class="acildurumbutton">🔥 Etrafta Yangın Var</button><br>
+            <button id="acilDurumBtn" class="acildurumbutton">🚨 Acil Durum</button><br>
+            <button class="nedenButon acildurumbutton">🚑 Ambulans İstiyorum</button><br>
+            <button class="nedenButon acildurumbutton">👮 Polis İstiyorum</button><br>
+            <button class="nedenButon acildurumbutton" style="text-align: center; padding: 10px;">🕴
+                Kaçırıldım</button><br>
+            <button class="nedenButon acildurumbutton">🚓 Takip Ediliyorum</button><br>
+            <button class="nedenButon acildurumbutton">🔓 Hırsız Var</button><br>
+        </div>
+
+        <section id="addressSection" style="margin:20px; padding:20px; background:#f8f9fa; border-radius:10px;">
+            <h2 class="acilcagri">📍 Mevcut Kayıt Bilgileri</h2>
+            <div id="savedAddressInfo" style="margin-bottom:20px;">
+                <h3>📋 Kayıtlı Bilgiler</h3>
+                <div id="savedAddresses"></div>
+            </div>
+            <div id="currentLocationInfo">
+                <h3>🎯 Anlık Konumunuz</h3>
+                <div id="currentLocation"></div>
+                <button onclick="getCurrentLocation()" class="acildurumbutton" style="margin-top:10px;">
+                    🔄 Konumu Güncelle
+                </button>
+            </div>
+        </section>
+
+        <br>
+
+        <section id="callsSection" style="margin:20px;">
+            <h2 class="acilcagri">Acil Çağrı Kayıtları</h2>
+            <div id="callsContainer"></div>
+        </section>
+
+    </main><br>
+
+    <hr class="divider">
+    <footer>
+        <p class="footer-text">© 2025 - Telif Hakları
+            <a class="footer-link" href="https://instagram.com/codelomi.xyz" target="_blank">CodeLomi'e Aittir</a>.
+        </p>
+    </footer>
+
+    <div id="yanginModal" class="modal">
+        <div class="modal-content">
+            <h2>🔥 Yangın Bildirimi</h2>
+            <p>Lütfen yangını belgelemek için fotoğraf çekin.</p>
+            <input type="file" accept="image/*" capture="environment" id="yanginPhoto"><br>
+            <button id="yanginSendBtn">Gönder</button>
+        </div>
+    </div>
+
+    <div id="nedenModal" class="modal">
+        <div class="modal-content">
+            <h2>❓ Acil Çağrı</h2>
+            <p>Neden istiyorsunuz? (zorunlu değil, fotoğraf da opsiyonel)</p>
+            <textarea id="nedenText" rows="3" style="width:100%; margin:10px 0;"
+                placeholder="Neden çağırıyorsunuz?"></textarea>
+            <input type="file" accept="image/*" capture="environment" id="nedenPhoto"><br>
+            <button id="nedenSendBtn">Gönder</button>
+        </div>
+    </div>
+
+    <script src="security.js"></script>
+
+
+    <script src="JsDosyaları/acilcagrı.js"></script>
+    <script src="Projenin 2.Kısmı/auth.js"></script>
+    <script src="Projenin 2.Kısmı/polis-sistem.js"></script>
+
+    <script>
+        function showSavedAddresses() {
+            const savedAddresses = JSON.parse(localStorage.getItem('adresler') || '[]');
+            const container = document.getElementById('savedAddresses');
+
+            if (savedAddresses.length === 0) {
+                container.innerHTML = '<p style="color:#666;">Henüz kayıtlı adres bulunmuyor</p>';
+                return;
+            }
+
+            container.innerHTML = savedAddresses.map((adres, index) => `
+        <div style="border:1px solid #ddd; padding:10px; margin:10px 0; border-radius:5px; background:white;">
+            <strong>${adres.baslik} (${adres.tip})</strong><br>
+            <span>${adres.detay}</span><br>
+            <small style="color:#666;">SOS: ${adres.soslar.join(', ') || 'Yok'}</small>
+        </div>
+    `).join('');
+        }
+
+        function getCurrentLocation() {
+            const locationDiv = document.getElementById('currentLocation');
+            locationDiv.innerHTML = '<p>📍 Konum alınıyor...</p>';
+
+            if (!navigator.geolocation) {
+                locationDiv.innerHTML = '<p style="color:red;">Tarayıcınız konum desteği sağlamıyor</p>';
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+
+                    getAddressFromCoords(lat, lng, locationDiv);
+                },
+                function (error) {
+                    locationDiv.innerHTML = `<p style="color:red;">Konum alınamadı: ${error.message}</p>`;
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+            );
+        }
+
+        function getAddressFromCoords(lat, lng, locationDiv) {
+            const address = `Enlem: ${lat.toFixed(6)}, Boylam: ${lng.toFixed(6)}`;
+
+            locationDiv.innerHTML = `
+        <div style="border:1px solid #4CAF50; padding:10px; margin:10px 0; border-radius:5px; background:#f0fff0;">
+            <strong>✅ Konum Başarıyla Alındı</strong><br>
+            <span>${address}</span><br>
+            <small style="color:#666;">Bu bilgi acil çağrılarla birlikte gönderilecektir</small>
+        </div>
+    `;
+
+            localStorage.setItem('currentLocation', JSON.stringify({
+                lat: lat,
+                lng: lng,
+                address: address,
+                timestamp: new Date().toISOString()
+            }));
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            showSavedAddresses();
+            getCurrentLocation();
+        });
+        function getAddressDataForEmergency() {
+            const savedAddresses = JSON.parse(localStorage.getItem('adresler') || '[]');
+            const currentLocation = JSON.parse(localStorage.getItem('currentLocation') || '{}');
+
+            return {
+                savedAddresses: savedAddresses,
+                currentLocation: currentLocation,
+                timestamp: new Date().toISOString()
+            };
+        }
+
+        function sendEmergencyCall(type, description, photo) {
+            const addressData = getAddressDataForEmergency();
+
+            const emergencyData = {
+                type: type,
+                description: description,
+                photo: photo,
+                addressData: addressData,
+                timestamp: new Date().toLocaleString('tr-TR')
+            };
+
+            console.log('Acil Çağrı Verileri:', emergencyData);
+        }
+
+        function updateStats() {
+            const cagrilar = JSON.parse(localStorage.getItem('acilCagrilar') || '[]');
+            const aktifCagrilar = cagrilar.filter(c => c.status !== 'completed');
+            const tamamlananCagrilar = cagrilar.filter(c => c.status === 'completed');
+            const acilCagrilar = cagrilar.filter(c => c.durum.includes('Acil') || c.durum.includes('Kaçırıldım') || c.durum.includes('Takip'));
+
+            document.getElementById('totalCalls').textContent = cagrilar.length;
+            document.getElementById('activeCalls').textContent = aktifCagrilar.length;
+            document.getElementById('completedCalls').textContent = tamamlananCagrilar.length;
+            document.getElementById('emergencyCalls').textContent = acilCagrilar.length;
+            document.getElementById('activeCallsBadge').textContent = aktifCagrilar.length;
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            updateStats();
+            setInterval(updateStats, 5000);
+        });
+    </script>
+
+
+    <script>
+        // Profil menüsü
+        function profilMenuAc() {
+            const dropdown = document.getElementById('profilDropdown');
+            dropdown.classList.toggle('aktif');
+        }
+
+        // Dışarı tıklayınca kapat
+        document.addEventListener('click', function (e) {
+            const menu = document.querySelector('.profil-menu');
+            if (menu && !menu.contains(e.target)) {
+                document.getElementById('profilDropdown').classList.remove('aktif');
+            }
+        });
+
+        // Oturum bilgisini göster
+        document.addEventListener('DOMContentLoaded', function () {
+            const oturum = JSON.parse(localStorage.getItem('oturum') || 'null');
+            const profilAd = document.getElementById('profilAd');
+            if (oturum && profilAd) {
+                profilAd.textContent = '👤 ' + oturum.ad + ' ' + (oturum.soyad || '');
+            } else if (profilAd) {
+                profilAd.textContent = '👤 Misafir';
+            }
+        });
+
+        // Çıkış yap
+        function cikisYap() {
+            localStorage.removeItem('oturum');
+            localStorage.removeItem('currentUser');
+            window.location.href = 'Projenin 2.Kısmı/login.html';
+        }
+    </script>
+</body>
+
+</html>

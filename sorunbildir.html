@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlertGo | Sorun Bildir</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="Foto/İcon.png" type="image/x-icon">
+    <style>
+        /* EKSTRA STİLLER */
+        .sorun-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .sorun-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .sorun-title {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+
+        .sorun-meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .sorun-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .sorun-description {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .sorun-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .priority-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-low {
+            background: #27ae60;
+            color: white;
+        }
+
+        .badge-medium {
+            background: #f39c12;
+            color: white;
+        }
+
+        .badge-high {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .badge-critical {
+            background: #8e44ad;
+            color: white;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #f39c12;
+            color: white;
+        }
+
+        .status-inprogress {
+            background: #3498db;
+            color: white;
+        }
+
+        .status-resolved {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 60px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+    </style>
+
+    <style>
+        .profil-menu {
+            position: relative;
+            margin-right: 12px;
+        }
+
+        .profil-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
+            border-radius: 12px;
+            padding: 10px 16px;
+            color: white;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+            font-size: 14px;
+            box-shadow: 0 4px 16px rgba(39, 174, 96, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .profil-btn:hover {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            transform: translateY(-2px);
+        }
+
+        .profil-dropdown {
+            display: none;
+            position: absolute;
+            top: 110%;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            min-width: 190px;
+            z-index: 1000;
+            padding: 8px 0;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .profil-dropdown.aktif {
+            display: block;
+        }
+
+        .profil-dropdown-baslik {
+            padding: 10px 16px;
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 14px;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 10px 16px;
+            color: #374151;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #f1f5f9;
+        }
+
+        .cikis-item {
+            color: #e74c3c !important;
+        }
+
+        .cikis-item:hover {
+            background: #fff5f5 !important;
+        }
+    </style>
+</head>
+
+<body class="site-body">
+    <header class="site-header">
+        <h2 class="site-title">AlertGo</h2>
+        <nav>
+            <a href="main.html" class="nav-link"><button class="nav-button">Ana Sayfa</button></a>
+            <a href="adreskayit.html" class="nav-link"><button class="nav-button">Adres Kayıt</button></a>
+            <a href="sorunbildir.html" class="nav-link"><button class="nav-button">Sorun Bildir</button></a>
+            <div class="profil-menu">
+                <button class="profil-btn" onclick="profilMenuAc()" id="profilBtn">👤 Hesabım ▾</button>
+                <div class="profil-dropdown" id="profilDropdown">
+                    <div class="profil-dropdown-baslik" id="profilAd">Yükleniyor...</div>
+                    <hr style="margin:8px 0;border-color:#eee;">
+                    <a href="hesap.html" class="dropdown-item">⚙️ Hesap Ayarları</a>
+                    <a href="Projenin 2.Kısmı/login.html" class="dropdown-item cikis-item" onclick="cikisYap()">🔓 Çıkış
+                        Yap</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <br>
+    <hr class="divider">
+
+    <main class="main-content">
+        <div class="sorun-container">
+            <h1><i class="fas fa-exclamation-triangle"></i> Sorun Bildir</h1>
+
+            <form id="sorunForm">
+                <div class="form-group">
+                    <label for="sorunBaslik">Sorun Başlığı</label>
+                    <input type="text" id="sorunBaslik" placeholder="Kısa ve açıklayıcı bir başlık girin" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sorunKategori">Sorun Kategorisi</label>
+                    <select id="sorunKategori" required>
+                        <option value="">Kategori seçin</option>
+                        <option value="teknik">Teknik Sorun</option>
+                        <option value="uygulama">Uygulama Hatası</option>
+                        <option value="performans">Performans Problemi</option>
+                        <option value="guvenlik">Güvenlik Açığı</option>
+                        <option value="oner">Öneri</option>
+                        <option value="diger">Diğer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Öncelik Seviyesi</label>
+                    <div class="priority-options">
+                        <div class="priority-option priority-low" onclick="selectPriority('low')">
+                            <i class="fas fa-info-circle"></i>
+                            <div>Düşük</div>
+                            <small>Genel sorun</small>
+                        </div>
+                        <div class="priority-option priority-medium" onclick="selectPriority('medium')">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <div>Orta</div>
+                            <small>İşlevsellik sorunu</small>
+                        </div>
+                        <div class="priority-option priority-high" onclick="selectPriority('high')">
+                            <i class="fas fa-times-circle"></i>
+                            <div>Yüksek</div>
+                            <small>Ciddi sorun</small>
+                        </div>
+                        <div class="priority-option priority-critical" onclick="selectPriority('critical')">
+                            <i class="fas fa-skull-crossbones"></i>
+                            <div>Kritik</div>
+                            <small>Acil müdahale</small>
+                        </div>
+                    </div>
+                    <input type="hidden" id="priority" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sorunAciklama">Sorun Açıklaması</label>
+                    <textarea id="sorunAciklama" placeholder="Sorunu detaylı bir şekilde açıklayın..."
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="sorunAdimlar">Tekrar Adımları</label>
+                    <textarea id="sorunAdimlar"
+                        placeholder="Sorunu nasıl tekrarlayabileceğimizi adım adım anlatın..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Ekran Görüntüsü / Dosya Ekle</label>
+                    <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Dosya Yüklemek İçin Tıklayın</h3>
+                        <p>veya sürükleyip bırakın</p>
+                        <small>PNG, JPG, PDF desteklenir (Max. 5MB)</small>
+                    </div>
+                    <input type="file" id="fileInput" multiple style="display: none;"
+                        onchange="handleFileSelect(this.files)">
+                    <div class="file-list" id="fileList"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="iletisim">İletişim Bilgileri</label>
+                    <input type="text" id="iletisim" placeholder="E-posta veya telefon numaranız">
+                    <small>Size dönüş yapabilmemiz için iletişim bilgileriniz</small>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-primary" onclick="sorunGonder()">
+                        <i class="fas fa-paper-plane"></i> Sorunu Gönder
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="formuTemizle()">
+                        <i class="fas fa-broom"></i> Formu Temizle
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="sorun-list" id="sorunList">
+            <h2><i class="fas fa-list"></i> Bildirilen Sorunlar</h2>
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-inbox"></i>
+                <h3>Henüz sorun bildirimi bulunmuyor</h3>
+                <p>İlk sorun bildirimini siz yapın!</p>
+            </div>
+        </div>
+    </main>
+
+    <hr class="divider">
+    <footer>
+        <p class="footer-text">© 2025 - Telif Hakları
+            <a class="footer-link" href="https://instagram.com/codelomi.xyz" target="_blank">CodeLomi'e Aittir</a>.
+        </p>
+    </footer>
+
+    <script>
+        // SORUN YÖNETİMİ FONKSİYONLARI
+        let selectedFiles = [];
+        let selectedPriority = '';
+
+        // Öncelik seçimi
+        function selectPriority(priority) {
+            selectedPriority = priority;
+            document.getElementById('priority').value = priority;
+
+            // Tüm seçeneklerden selected classını kaldır
+            document.querySelectorAll('.priority-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+
+            // Seçilen öğeye selected classını ekle
+            event.currentTarget.classList.add('selected');
+        }
+
+        // Dosya seçimi
+        function handleFileSelect(files) {
+            for (let file of files) {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert(`${file.name} dosyası çok büyük! Maksimum dosya boyutu: 5MB`);
+                    continue;
+                }
+
+                if (!['image/jpeg', 'image/png', 'application/pdf'].includes(file.type)) {
+                    alert(`${file.name} desteklenmeyen dosya formatı!`);
+                    continue;
+                }
+
+                selectedFiles.push(file);
+            }
+            renderFileList();
+        }
+
+        function renderFileList() {
+            const fileList = document.getElementById('fileList');
+            fileList.innerHTML = '';
+
+            selectedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <div class="file-info">
+                        <i class="fas ${getFileIcon(file.type)}"></i>
+                        <span>${file.name} (${formatFileSize(file.size)})</span>
+                    </div>
+                    <button type="button" class="btn btn-danger btn-small" onclick="removeFile(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                fileList.appendChild(fileItem);
+            });
+        }
+
+        function getFileIcon(fileType) {
+            if (fileType.startsWith('image/')) return 'fa-image';
+            if (fileType === 'application/pdf') return 'fa-file-pdf';
+            return 'fa-file';
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function removeFile(index) {
+            if (confirm('Bu dosyayı silmek istediğinizden emin misiniz?')) {
+                selectedFiles.splice(index, 1);
+                renderFileList();
+            }
+        }
+
+        // SORUN GÖNDERME
+        function sorunGonder() {
+            const baslik = document.getElementById('sorunBaslik').value.trim();
+            const kategori = document.getElementById('sorunKategori').value;
+            const aciklama = document.getElementById('sorunAciklama').value.trim();
+            const priority = selectedPriority || document.getElementById('priority').value;
+
+            // Validasyon
+            if (!baslik) {
+                alert('Lütfen sorun başlığını girin!');
+                return;
+            }
+
+            if (!priority) {
+                alert('Lütfen öncelik seviyesi seçin!');
+                return;
+            }
+
+            // Sorun objesi oluştur
+            const sorun = {
+                id: Date.now(),
+                baslik: baslik,
+                kategori: kategori || 'diger',
+                priority: priority,
+                aciklama: aciklama || 'Açıklama girilmemiş',
+                adimlar: document.getElementById('sorunAdimlar').value.trim(),
+                iletisim: document.getElementById('iletisim').value.trim(),
+                dosyalar: selectedFiles.map(f => f.name),
+                tarih: new Date().toLocaleDateString('tr-TR'),
+                saat: new Date().toLocaleTimeString('tr-TR'),
+                durum: 'pending' // pending, inprogress, resolved
+            };
+
+            // LocalStorage'a kaydet - BİLDİRİLENSORUNLAR olarak
+            const sorunlar = JSON.parse(localStorage.getItem('bildirilenSorunlar') || '[]');
+            sorunlar.unshift(sorun);
+            localStorage.setItem('bildirilenSorunlar', JSON.stringify(sorunlar));
+
+            alert('✅ Sorununuz başarıyla bildirildi! Admin tarafından incelenecek.');
+            formuTemizle();
+            renderSorunlar();
+        }
+
+        function formuTemizle() {
+            document.getElementById('sorunForm').reset();
+            selectedFiles = [];
+            selectedPriority = '';
+            document.getElementById('fileList').innerHTML = '';
+            document.querySelectorAll('.priority-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+        }
+
+        // SORUNLARI GÖSTER
+        function renderSorunlar() {
+            const sorunlar = JSON.parse(localStorage.getItem('bildirilenSorunlar') || '[]');
+            const sorunList = document.getElementById('sorunList');
+            const emptyState = document.getElementById('emptyState');
+
+            if (sorunlar.length === 0) {
+                emptyState.style.display = 'block';
+                sorunList.innerHTML = `
+                    <h2><i class="fas fa-list"></i> Bildirilen Sorunlar</h2>
+                    ${emptyState.outerHTML}
+                `;
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            sorunList.innerHTML = `
+                <h2><i class="fas fa-list"></i> Bildirilen Sorunlar (${sorunlar.length})</h2>
+                ${sorunlar.map(sorun => `
+                    <div class="sorun-item">
+                        <div class="sorun-header">
+                            <div>
+                                <h3 class="sorun-title">${sorun.baslik}</h3>
+                                <div class="sorun-meta">
+                                    <span><i class="fas fa-tag"></i> ${getKategoriText(sorun.kategori)}</span>
+                                    <span><i class="fas fa-calendar"></i> ${sorun.tarih} ${sorun.saat}</span>
+                                    ${sorun.iletisim ? `<span><i class="fas fa-envelope"></i> ${sorun.iletisim}</span>` : ''}
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <span class="priority-badge badge-${sorun.priority}">${getPriorityText(sorun.priority)}</span>
+                                <span class="status-badge status-${sorun.durum}">${getStatusText(sorun.durum)}</span>
+                            </div>
+                        </div>
+                        <div class="sorun-description">
+                            <strong>Açıklama:</strong> ${sorun.aciklama}
+                        </div>
+                        ${sorun.adimlar ? `
+                            <div class="sorun-description">
+                                <strong>Tekrar Adımları:</strong> ${sorun.adimlar}
+                            </div>
+                        ` : ''}
+                        <div class="sorun-actions">
+                            <button class="btn btn-primary btn-small" onclick="sorunDetayGoster(${sorun.id})">
+                                <i class="fas fa-eye"></i> Detaylar
+                            </button>
+                            <button class="btn btn-danger btn-small" onclick="sorunSil(${sorun.id})">
+                                <i class="fas fa-trash"></i> Sil
+                            </button>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        // YARDIMCI FONKSİYONLAR
+        function getKategoriText(kategori) {
+            const kategoriler = {
+                'teknik': 'Teknik Sorun',
+                'uygulama': 'Uygulama Hatası',
+                'performans': 'Performans Problemi',
+                'guvenlik': 'Güvenlik Açığı',
+                'oner': 'Öneri',
+                'diger': 'Diğer'
+            };
+            return kategoriler[kategori] || kategori;
+        }
+
+        function getPriorityText(priority) {
+            const priorities = {
+                'low': 'Düşük',
+                'medium': 'Orta',
+                'high': 'Yüksek',
+                'critical': 'Kritik'
+            };
+            return priorities[priority] || priority;
+        }
+
+        function getStatusText(status) {
+            const statuses = {
+                'pending': 'Bekliyor',
+                'inprogress': 'Düzeltiliyor',
+                'resolved': 'Düzeltildi'
+            };
+            return statuses[status] || status;
+        }
+
+        // SORUN DETAY GÖSTERME
+        function sorunDetayGoster(sorunId) {
+            const sorunlar = JSON.parse(localStorage.getItem('bildirilenSorunlar') || '[]');
+            const sorun = sorunlar.find(s => s.id == sorunId);
+
+            if (sorun) {
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.5);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 10000;
+                `;
+
+                modal.innerHTML = `
+                    <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto;">
+                        <h2 style="color: #0D47A1; margin-bottom: 20px; text-align: center;">📋 Sorun Detayı</h2>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                            <div>
+                                <strong>Başlık:</strong><br>
+                                <span>${sorun.baslik}</span>
+                            </div>
+                            <div>
+                                <strong>Kategori:</strong><br>
+                                <span>${getKategoriText(sorun.kategori)}</span>
+                            </div>
+                            <div>
+                                <strong>Öncelik:</strong><br>
+                                <span class="priority-badge badge-${sorun.priority}">${getPriorityText(sorun.priority)}</span>
+                            </div>
+                            <div>
+                                <strong>Durum:</strong><br>
+                                <span class="status-badge status-${sorun.durum}">${getStatusText(sorun.durum)}</span>
+                            </div>
+                            <div>
+                                <strong>Tarih:</strong><br>
+                                <span>${sorun.tarih} ${sorun.saat}</span>
+                            </div>
+                            ${sorun.iletisim ? `
+                            <div>
+                                <strong>İletişim:</strong><br>
+                                <span>${sorun.iletisim}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <strong>Açıklama:</strong><br>
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 5px;">
+                                ${sorun.aciklama}
+                            </div>
+                        </div>
+                        
+                        ${sorun.adimlar ? `
+                        <div style="margin-bottom: 15px;">
+                            <strong>Tekrar Adımları:</strong><br>
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 5px;">
+                                ${sorun.adimlar}
+                            </div>
+                        </div>
+                        ` : ''}
+                        
+                        ${sorun.dosyalar && sorun.dosyalar.length > 0 ? `
+                        <div style="margin-bottom: 15px;">
+                            <strong>Ekli Dosyalar:</strong><br>
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 5px;">
+                                ${sorun.dosyalar.join(', ')}
+                            </div>
+                        </div>
+                        ` : ''}
+                        
+                        <button onclick="this.closest('.modal').remove()" style="padding: 12px 30px; background: #3498db; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 15px;">
+                            Kapat
+                        </button>
+                    </div>
+                `;
+
+                document.body.appendChild(modal);
+
+                // Modal dışına tıklayınca kapat
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        document.body.removeChild(modal);
+                    }
+                });
+            }
+        }
+
+        // SORUN SİLME
+        function sorunSil(sorunId) {
+            if (confirm('Bu sorun bildirimini silmek istediğinizden emin misiniz?')) {
+                const sorunlar = JSON.parse(localStorage.getItem('bildirilenSorunlar') || '[]');
+                const filtered = sorunlar.filter(s => s.id != sorunId);
+                localStorage.setItem('bildirilenSorunlar', JSON.stringify(filtered));
+                renderSorunlar();
+                alert('Sorun başarıyla silindi!');
+            }
+        }
+
+        // SAYFA YÜKLENDİĞİNDE
+        document.addEventListener('DOMContentLoaded', function () {
+            // Link düzeltme
+            const links = document.querySelectorAll('a[href]');
+            links.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && !href.startsWith('http') && !href.startsWith('#')) {
+                    link.setAttribute('href', './' + href);
+                }
+            });
+
+            // Nav butonlarını düzelt
+            const navButtons = document.querySelectorAll('.nav-button');
+            navButtons.forEach(button => {
+                button.onclick = function () {
+                    const text = button.textContent.trim();
+                    let target = '';
+
+                    if (text === 'Ana Sayfa') target = 'main.html';
+                    else if (text === 'Adres Kayıt') target = 'adreskayıt.html';
+                    else if (text === 'Sorun Bildir') target = 'sorunbildir.html';
+
+                    if (target) {
+                        window.location.href = './' + target;
+                    }
+                };
+            });
+
+            // Sayfa yüklendiğinde sorunları göster
+            renderSorunlar();
+
+            // Drag and drop
+            const fileUpload = document.querySelector('.file-upload');
+            if (fileUpload) {
+                fileUpload.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    fileUpload.style.borderColor = '#0D47A1';
+                    fileUpload.style.background = '#f0f8ff';
+                });
+
+                fileUpload.addEventListener('dragleave', (e) => {
+                    e.preventDefault();
+                    fileUpload.style.borderColor = '#ccc';
+                    fileUpload.style.background = '#fafafa';
+                });
+
+                fileUpload.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    fileUpload.style.borderColor = '#ccc';
+                    fileUpload.style.background = '#fafafa';
+                    handleFileSelect(e.dataTransfer.files);
+                });
+            }
+        });
+    </script>
+
+    <script src="JsDosyaları/sorun.js"></script>
+    <script src="JsDosyaları/localstroge.js"></script>
+
+
+    <script>
+        // Profil menüsü
+        function profilMenuAc() {
+            const dropdown = document.getElementById('profilDropdown');
+            dropdown.classList.toggle('aktif');
+        }
+
+        // Dışarı tıklayınca kapat
+        document.addEventListener('click', function (e) {
+            const menu = document.querySelector('.profil-menu');
+            if (menu && !menu.contains(e.target)) {
+                document.getElementById('profilDropdown').classList.remove('aktif');
+            }
+        });
+
+        // Oturum bilgisini göster
+        document.addEventListener('DOMContentLoaded', function () {
+            const oturum = JSON.parse(localStorage.getItem('oturum') || 'null');
+            const profilAd = document.getElementById('profilAd');
+            if (oturum && profilAd) {
+                profilAd.textContent = '👤 ' + oturum.ad + ' ' + (oturum.soyad || '');
+            } else if (profilAd) {
+                profilAd.textContent = '👤 Misafir';
+            }
+        });
+
+        // Çıkış yap
+        function cikisYap() {
+            localStorage.removeItem('oturum');
+            localStorage.removeItem('currentUser');
+            window.location.href = 'Projenin 2.Kısmı/login.html';
+        }
+    </script>
+</body>
+
+</html>

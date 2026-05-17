@@ -1,0 +1,910 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --surface: #16161f;
+    --surface2: #1e1e2a;
+    --border: #2a2a38;
+    --red: #e63946;
+    --red2: #ff4d5a;
+    --red-glow: rgba(230, 57, 70, 0.15);
+    --red-glow2: rgba(230, 57, 70, 0.3);
+    --green: #2ecc71;
+    --amber: #f4a261;
+    --text: #f0f0f8;
+    --text2: #9090aa;
+    --text3: #5a5a72;
+    --white: #ffffff;
+    --radius: 12px;
+    --radius2: 8px;
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(ellipse 60% 40% at 20% 0%, rgba(230, 57, 70, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 80% 100%, rgba(230, 57, 70, 0.04) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ─── HEADER ─── */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 64px;
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+}
+
+.site-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    position: relative;
+}
+
+.site-title::before {
+    content: '🚨';
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-link {
+    text-decoration: none;
+}
+
+.nav-button {
+    background: transparent;
+    border: none;
+    color: var(--text2);
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    transition: var(--transition);
+    letter-spacing: 0.01em;
+}
+
+.nav-button:hover {
+    color: var(--text);
+    background: var(--surface2);
+}
+
+/* ─── PROFIL MENU ─── */
+.profil-menu {
+    position: relative;
+    margin-left: 8px;
+}
+
+.profil-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.profil-btn:hover {
+    border-color: var(--red);
+    color: var(--red2);
+    background: var(--red-glow);
+}
+
+.profil-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    min-width: 200px;
+    z-index: 1000;
+    padding: 8px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+    animation: dropIn 0.18s ease;
+}
+
+@keyframes dropIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profil-dropdown.aktif {
+    display: block;
+}
+
+.profil-dropdown-baslik {
+    padding: 8px 10px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: 'Space Mono', monospace;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px;
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: var(--radius2);
+    transition: var(--transition);
+}
+
+.dropdown-item:hover {
+    background: var(--surface2);
+    color: var(--text);
+}
+
+.cikis-item {
+    color: var(--red) !important;
+}
+
+.cikis-item:hover {
+    background: var(--red-glow) !important;
+    color: var(--red2) !important;
+}
+
+/* ─── DIVIDER ─── */
+.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+}
+
+/* ─── MAIN CONTENT ─── */
+.main-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 32px;
+}
+
+/* ─── HERO / GİRİŞ ─── */
+.div-giris {
+    text-align: center;
+    padding: 48px 0 40px;
+}
+
+.giris {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+.giris span {
+    color: var(--red);
+}
+
+.div-giris p {
+    font-size: 15px;
+    color: var(--text2);
+    margin-bottom: 6px;
+}
+
+/* ─── ACİL DURUM BUTONLARI ─── */
+.acildurum-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin: 32px 0;
+}
+
+.acildurumbutton {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.acildurumbutton::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--red-glow) 0%, transparent 60%);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.acildurumbutton:hover {
+    border-color: var(--red);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(230, 57, 70, 0.2);
+}
+
+.acildurumbutton:hover::before {
+    opacity: 1;
+}
+
+.acildurumbutton:active {
+    transform: translateY(0);
+    box-shadow: 0 0 0 3px var(--red-glow2);
+}
+
+/* Yangın butonu özel */
+#yanginBtn {
+    border-color: rgba(244, 162, 97, 0.3);
+}
+
+#yanginBtn:hover {
+    border-color: var(--amber);
+    box-shadow: 0 8px 24px rgba(244, 162, 97, 0.2);
+}
+
+/* ─── SECTION KARTLARI ─── */
+section {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    padding: 24px !important;
+    margin: 16px 0 !important;
+}
+
+.acilcagri {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ─── MODAL ─── */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.modal-content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    border-radius: 16px;
+    width: 380px;
+    max-width: 95vw;
+    text-align: center;
+    box-shadow: 0 32px 64px rgba(0, 0, 0, 0.5);
+    animation: modalIn 0.25s ease;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-content h2 {
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    color: var(--text2);
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.modal button {
+    margin-top: 16px;
+    padding: 12px 28px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: var(--radius2);
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--transition);
+    letter-spacing: 0.02em;
+}
+
+.modal button:hover {
+    background: var(--red2);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px var(--red-glow2);
+}
+
+.modal button:disabled {
+    background: var(--surface2);
+    color: var(--text3);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.modal input[type="file"],
+.modal textarea {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    color: var(--text);
+    padding: 10px 14px;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    margin-top: 8px;
+    outline: none;
+    transition: var(--transition);
+    resize: none;
+}
+
+.modal input:focus,
+.modal textarea:focus {
+    border-color: var(--red);
+}
+
+/* ─── CALL CARD ─── */
+.call-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.call-card h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--red2);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.call-card img {
+    max-width: 100%;
+    margin-top: 10px;
+    border-radius: var(--radius2);
+    border: 1px solid var(--border);
+}
+
+.cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: transparent;
+    color: var(--red);
+    border: 1px solid rgba(230, 57, 70, 0.4);
+    border-radius: var(--radius2);
+    font-family: 'Sora', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.cancel-btn:hover {
+    background: var(--red-glow);
+    border-color: var(--red);
+}
+
+/* ─── ADRES SAYFASI ─── */
+.adres-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 560px;
+}
+
+.adres-container h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+}
+
+.adres-list {
+    flex: 1;
+}
+
+.adres-list h2 {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+}
+
+.adres-list-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    transition: var(--transition);
+}
+
+.adres-list-item:hover {
+    border-color: rgba(230, 57, 70, 0.3);
+}
+
+.adres-list-item h4 {
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.adres-list-item p {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 4px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--text3);
+}
+
+.empty-state p {
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* ─── FORM ─── */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    font-family: 'Space Mono', monospace;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    color: var(--text);
+    padding: 11px 14px;
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: var(--transition);
+    appearance: none;
+}
+
+.form-group input::placeholder {
+    color: var(--text3);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px var(--red-glow);
+}
+
+/* ─── BUTONLAR ─── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: var(--radius2);
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    letter-spacing: 0.01em;
+}
+
+.btn-primary {
+    background: var(--red);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--red2);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px var(--red-glow2);
+}
+
+.btn-success {
+    background: rgba(46, 204, 113, 0.15);
+    color: var(--green);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.btn-success:hover {
+    background: rgba(46, 204, 113, 0.25);
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background: var(--red-glow);
+    color: var(--red);
+    border: 1px solid rgba(230, 57, 70, 0.3);
+}
+
+.btn-danger:hover {
+    background: var(--red-glow2);
+    transform: translateY(-1px);
+}
+
+.btn-small {
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+/* ─── SOS ─── */
+.sos-section {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.sos-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.sos-header h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--red2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.sos-header small {
+    color: var(--text3);
+    font-size: 12px;
+}
+
+.sos-item {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.sosInput {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    color: var(--text);
+    padding: 10px 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.sosInput:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px var(--red-glow);
+}
+
+.sos-numbers {
+    margin-top: 10px;
+}
+
+.sos-number-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    margin-bottom: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--text2);
+}
+
+.adres-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* ─── SORUN BİLDİR ─── */
+.sorun-container {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.sorun-header {
+    margin-bottom: 32px;
+}
+
+.sorun-header h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    color: var(--white);
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.sorun-header p {
+    color: var(--text2);
+    font-size: 14px;
+}
+
+.sorun-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+}
+
+.priority-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.priority-option {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 13px;
+    color: var(--text2);
+    background: var(--bg2);
+}
+
+.priority-option:hover {
+    border-color: var(--red);
+    color: var(--text);
+}
+
+.priority-option.selected {
+    border-color: var(--red);
+    background: var(--red-glow);
+    color: var(--red2);
+    font-weight: 600;
+}
+
+/* ─── FOOTER ─── */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 32px;
+    text-align: center;
+}
+
+.footer-text {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'Space Mono', monospace;
+}
+
+.footer-link {
+    color: var(--red);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-link:hover {
+    color: var(--red2);
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text3);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+    .site-header {
+        padding: 0 16px;
+    }
+
+    .main-content {
+        padding: 24px 16px;
+    }
+
+    .nav-button {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .acildurum-container {
+        grid-template-columns: 1fr;
+    }
+
+    .adres-container {
+        padding: 20px;
+    }
+
+    .sorun-form {
+        padding: 20px;
+    }
+
+    .priority-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .giris {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-title {
+        font-size: 15px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+}
+
+/* ─── SITE BODY ─── */
+.site-body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* ─── ADRES PAGE LAYOUT ─── */
+@media (min-width: 900px) {
+    .main-content:has(.adres-container) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+    }
+}
